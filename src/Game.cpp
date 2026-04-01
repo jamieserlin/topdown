@@ -1,4 +1,4 @@
-#include "Game.h"
+﻿#include "Game.h"
 #include <iostream>
 #include <numbers>
 
@@ -51,73 +51,93 @@ void Game::update(float dt)
   player.move(dt, *map);
 
   cameraView.setCenter(player.player_sprite.sprite.getPosition());
-}
-void Game::render()
-{
-  window.draw(player.player_sprite.sprite);
 
-  window.draw(crossbow_chest.sprite);
-  if (crossbow_chest.isOpen())
+  if (player.heldItemId != -1)
   {
-    window.draw(crossbow.sprite);
+    sf::Vector2f pos = player.player_sprite.sprite.getPosition();
+    player.carriedSprite.setPosition(pos.x, pos.y - 64);
   }
 
 
-  window.draw(player.waypoint_sprite);
-
-
+}
+void Game::render()
+{
   window.setView(cameraView);
+
   for (Layer& layer : std::views::reverse(map->getLayers()))
   {
-
     for (Tile& tile : layer.GetTiles())
     {
       tile.getSprite().setTextureRect(GetRectForTileId(tile.getId()));
-
       tile.getSprite().setPosition(
-      tile.getX() * map->GetTileSize(),
-      tile.getY() * map->GetTileSize()
-      );
+        tile.getX() * map->GetTileSize(), tile.getY() * map->GetTileSize());
 
-      if (layer.getName() == "col") // dont render collision layer
+      if (layer.getName() == "col")
         continue;
+
       window.draw(tile.getSprite());
     }
   }
 
+  window.draw(crossbow_chest.sprite);
+
+  if (crossbow_chest.isOpen())
+    window.draw(crossbow.sprite);
+
+  window.draw(player.player_sprite.sprite);
+
+  if (player.heldItemId != -1)
+    window.draw(player.carriedSprite);
+
+  window.draw(player.waypoint_sprite);
 }
 
 void Game::mousePressed(sf::Event event, sf::Vector2f mouse_pos)
 {
+  if (event.mouseButton.button != sf::Mouse::Left)
+    return;
+
   sf::Vector2i pixelPos = sf::Mouse::getPosition(window);
   sf::Vector2f worldPos = window.mapPixelToCoords(pixelPos);
 
+  // click crossbow chest
   if (crossbow_chest.getBounds().contains(worldPos))
   {
     if (!crossbow_chest.isOpen())
     {
-
       crossbow_chest.open();
 
       crossbow.init(
-        sf::Vector2f(
-          crossbow_chest.sprite.getPosition().x,
-          crossbow_chest.sprite.getPosition().y - 128),
-        0);
-
+        crossbow_chest.sprite.getPosition() + sf::Vector2f(0, -64), 0);
     }
-
   }
-  else
+
+ //pickup crossbow
+  if (
+    crossbow_chest.isOpen() &&
+    crossbow.sprite.getGlobalBounds().contains(worldPos))
   {
-    if (event.mouseButton.button == sf::Mouse::Left)
+    if (player.heldItemId == -1) // only if empty
     {
-      sf::Vector2i pixelPos = sf::Mouse::getPosition(window);
-      sf::Vector2f worldPos = window.mapPixelToCoords(pixelPos);
-      player.replaceWaypoints(worldPos);
+      std::cout << "Picked up crossbow\n";
+
+      player.heldItemId = crossbow.id;
+      player.carriedTexture = crossbow.texture;
+      player.carriedSprite.setTexture(player.carriedTexture);
+      player.carriedSprite.setOrigin(
+        player.carriedSprite.getLocalBounds().width / 2.f,
+        player.carriedSprite.getLocalBounds().height / 2.f);
+
+      player.carriedSprite.setScale(4, 4);
+
+      // remove from world
+      crossbow.sprite.setPosition(-1000, -1000);
     }
+
   }
 
+  //move player
+  player.replaceWaypoints(worldPos);
 }
 
 void Game::keyPressed(sf::Event event)

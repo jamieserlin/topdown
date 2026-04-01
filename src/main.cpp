@@ -9,7 +9,7 @@ int main()
             << std::endl;
 
   sf::RenderWindow window(
-    sf::VideoMode(1920, 1080), "EscapeMyCRYPT", sf::Style::Fullscreen);
+    sf::VideoMode(1920, 1080), "EscapeMyCRYPT", sf::Style::Default);
   window.setFramerateLimit(60);
 
   sf::Mouse mouse;

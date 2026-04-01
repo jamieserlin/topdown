@@ -1,14 +1,13 @@
 #pragma once
-#include "SpriteElement.h"
-#include <deque>
-#include <SFML/Graphics.hpp>
 #include "Layer.h"
 #include "Map.h"
+#include "SpriteElement.h"
+#include <SFML/Graphics.hpp>
+#include <deque>
 #include <iostream>
 class Player
 {
-
-	public:
+ public:
   Player();
   ~Player();
   void init();
@@ -19,13 +18,12 @@ class Player
 
   std::deque<sf::Vector2f> waypoints;
 
-    sf::Texture waypoint_texture;
+  sf::Texture waypoint_texture;
   sf::Sprite waypoint_sprite;
   bool hasWaypoint = false;
-  
 
   int heldItemId = -1; //-1 empty, 0 crossbow, 1 key
 
-  sf::Sprite carriedItem;
   sf::Texture carriedTexture;
+  sf::Sprite carriedSprite;
 };
