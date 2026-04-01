@@ -7,6 +7,8 @@
 #include "Tile.h"
 #include <SFML/Graphics.hpp>
 #include <nlohmann/json.hpp>
+#include "Chest.h"
+#include "Key.h"
 
 #include "JsonLoader.h"
 class Game
@@ -31,6 +33,12 @@ class Game
   sf::View cameraView;
 
   Player player;
+
+  Chest crossbow_chest;
+
+  Key crossbow;
+
+
 };
 
 #endif // WHACKAMOLESFML_GAME_H

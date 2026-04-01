@@ -3,12 +3,14 @@ Player::Player() {}
 Player::~Player() {}
 void Player::init()
 {
-
-
   player_texture.loadFromFile("../Data/Images/ball.png");
   player_sprite.init(
     player_texture, sf::Vector2f(100, 100), sf::Vector2f(4, 4), true);
   player_sprite.sprite.setPosition(1475, 2975);
+
+  waypoint_texture.loadFromFile("../Data/Images/waypoint.png");
+  waypoint_sprite.setTexture(waypoint_texture);
+  waypoint_sprite.setScale(2, 2);
 }
 void Player::replaceWaypoints(sf::Vector2f waypoint)
 {
@@ -16,11 +18,12 @@ void Player::replaceWaypoints(sf::Vector2f waypoint)
   waypoints.push_back(waypoint);
 
   waypoint_sprite.setPosition(waypoint);
+  hasWaypoint = true;
 }
 void Player::move(float dt, Map& map)
 {
-  std::cout << player_sprite.sprite.getPosition().x << " "
-            << player_sprite.sprite.getPosition().y << std::endl;
+  //std::cout << player_sprite.sprite.getPosition().x << " "
+  //          << player_sprite.sprite.getPosition().y << std::endl;
 
   if (!waypoints.empty())
   {
@@ -54,7 +57,7 @@ void Player::move(float dt, Map& map)
               tile.getGlobalBounds(map.GetTileSize())))
         {
           std::cout << "Collision!"<< std::endl;
-
+          hasWaypoint = false;
           // Collision detected, prevent movement
           return;
         }
@@ -66,6 +69,7 @@ void Player::move(float dt, Map& map)
       // snap to waypoint
       player_sprite.sprite.setPosition(waypoints[0]);
       waypoints.pop_front();
+      hasWaypoint = false;
     }
     else
     {

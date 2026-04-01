@@ -25,7 +25,7 @@ FetchContent_MakeAvailable(nlohmann_json)
 #---- File management & .exe creation ----#
 
 set(SOURCE_FILES src/main.cpp src/Game.cpp "src/Game.h")  # Sets variable SOURCE_FILES to hold names & locations of files that need to be compiled into the application
-add_executable(WhackamoleSFML ${SOURCE_FILES} "src/SpriteElement.h" "src/SpriteElement.cpp" "src/Player.h" "src/Player.cpp"   "src/Map.h" "src/Map.cpp" "src/Layer.h" "src/Layer.cpp" "src/Tile.h" "src/Tile.cpp" "src/JsonLoader.h" "src/JsonLoader.cpp")  # Names the application and tells compiler which source files to use
+add_executable(WhackamoleSFML ${SOURCE_FILES} "src/SpriteElement.h" "src/SpriteElement.cpp" "src/Player.h" "src/Player.cpp"   "src/Map.h" "src/Map.cpp" "src/Layer.h" "src/Layer.cpp" "src/Tile.h" "src/Tile.cpp" "src/JsonLoader.h" "src/JsonLoader.cpp" "src/Chest.h" "src/Chest.cpp" "src/Key.h" "src/Key.cpp")  # Names the application and tells compiler which source files to use
 
 target_link_libraries(WhackamoleSFML PRIVATE sfml-graphics sfml-window sfml-system sfml-network sfml-audio nlohmann_json::nlohmann_json) # Links the SFML libraries we need to our application
 target_compile_features(WhackamoleSFML PRIVATE cxx_std_20)  # Defines which standard of C++ the compiler should use

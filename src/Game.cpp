@@ -36,6 +36,10 @@ bool Game::init()
 
   player.init();
 
+  //chest.init(sf::Vector2f(900, 1400), 0); // crossbow chest
+
+  crossbow_chest.init(sf::Vector2f(1500, 2600), 0); // test chest
+
   cameraView.setSize(window.getSize().x, window.getSize().y);
   cameraView.setCenter(player.player_sprite.sprite.getPosition());
 
@@ -50,6 +54,18 @@ void Game::update(float dt)
 }
 void Game::render()
 {
+  window.draw(player.player_sprite.sprite);
+
+  window.draw(crossbow_chest.sprite);
+  if (crossbow_chest.isOpen())
+  {
+    window.draw(crossbow.sprite);
+  }
+
+
+  window.draw(player.waypoint_sprite);
+
+
   window.setView(cameraView);
   for (Layer& layer : std::views::reverse(map->getLayers()))
   {
@@ -68,18 +84,40 @@ void Game::render()
       window.draw(tile.getSprite());
     }
   }
-  window.draw(player.player_sprite.sprite);
+
 }
 
 void Game::mousePressed(sf::Event event, sf::Vector2f mouse_pos)
 {
-  if (event.mouseButton.button == sf::Mouse::Left)
+  sf::Vector2i pixelPos = sf::Mouse::getPosition(window);
+  sf::Vector2f worldPos = window.mapPixelToCoords(pixelPos);
+
+  if (crossbow_chest.getBounds().contains(worldPos))
   {
-    sf::Vector2i pixelPos = sf::Mouse::getPosition(window);
-    sf::Vector2f worldPos = window.mapPixelToCoords(pixelPos);
-    player.replaceWaypoints(worldPos);
+    if (!crossbow_chest.isOpen())
+    {
+
+      crossbow_chest.open();
+
+      crossbow.init(
+        sf::Vector2f(
+          crossbow_chest.sprite.getPosition().x,
+          crossbow_chest.sprite.getPosition().y - 128),
+        0);
+
+    }
 
   }
+  else
+  {
+    if (event.mouseButton.button == sf::Mouse::Left)
+    {
+      sf::Vector2i pixelPos = sf::Mouse::getPosition(window);
+      sf::Vector2f worldPos = window.mapPixelToCoords(pixelPos);
+      player.replaceWaypoints(worldPos);
+    }
+  }
+
 }
 
 void Game::keyPressed(sf::Event event)

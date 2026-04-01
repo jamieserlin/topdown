@@ -19,6 +19,13 @@ class Player
 
   std::deque<sf::Vector2f> waypoints;
 
-
+    sf::Texture waypoint_texture;
+  sf::Sprite waypoint_sprite;
+  bool hasWaypoint = false;
   
+
+  int heldItemId = -1; //-1 empty, 0 crossbow, 1 key
+
+  sf::Sprite carriedItem;
+  sf::Texture carriedTexture;
 };
