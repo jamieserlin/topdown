@@ -18,5 +18,7 @@ class Player
   SpriteElement player_sprite;
 
   std::deque<sf::Vector2f> waypoints;
+
+
   
 };

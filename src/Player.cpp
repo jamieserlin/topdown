@@ -8,15 +8,20 @@ void Player::init()
   player_texture.loadFromFile("../Data/Images/ball.png");
   player_sprite.init(
     player_texture, sf::Vector2f(100, 100), sf::Vector2f(4, 4), true);
-  player_sprite.sprite.setPosition(140, 320);
+  player_sprite.sprite.setPosition(1475, 2975);
 }
 void Player::replaceWaypoints(sf::Vector2f waypoint)
 {
   waypoints.clear();
   waypoints.push_back(waypoint);
+
+  waypoint_sprite.setPosition(waypoint);
 }
 void Player::move(float dt, Map& map)
 {
+  std::cout << player_sprite.sprite.getPosition().x << " "
+            << player_sprite.sprite.getPosition().y << std::endl;
+
   if (!waypoints.empty())
   {
     sf::Vector2f direction = waypoints[0] - player_sprite.sprite.getPosition();
